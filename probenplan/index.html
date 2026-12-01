@@ -749,9 +749,10 @@ footer a{color:var(--muted)}
 /* Gleiche Web-App wie Reservierung und Einlass: speichert die Probenabsagen im Blatt „Absagen“ */
 const API = "https://script.google.com/macros/s/AKfycbwgUbcjS_n4vmYI7qf6ybIBeDyczOVHR56IyaTWk48RjCcIWJrpeshd6ScZKQHLKOqiKA/exec";
 /* ===== Stand & Aushang – hier werden spontane Änderungen eingetragen ===== */
-const STAND = "2026-11-26";
+const STAND = "2026-12-01";
 // art: "ausfall" | "verschoben" | "info" | "neu"; datum: betroffener Termin (ISO) oder "" für allgemeine Hinweise
 const AUSHANG = [
+  { art:"gang", datum:"2026-12-04", titel:"Nochmal Tanzprobe für die Gang: Beat It", text:"Diesen Freitag, 04.12., um 13:55 Uhr gibt es wieder eine Tanzprobe für alle Gangmitglieder – diesmal zu „Beat It“. Bequeme Kleidung und Schuhe, in denen ihr gut tanzen könnt 🤙", ausgehaengt:"2026-12-01" },
   { art:"info", datum:"", bis:"2026-11-27", titel:"Ballgesellschaft: Umfrage nochmal offen bis Freitag, 27.11., 23:59 Uhr", text:"Für die Ballgesellschaft suchen wir noch Leute! Trag dich unten auf der Tafel ein. Wer schon dabei ist, muss nichts tun.", ausgehaengt:"2026-11-25" },
   { art:"info", datum:"", titel:"Einteilung: Gefolge, Gang & 80er-Highschool", text:"Danke fürs Mitmachen bei den Umfragen! Hier siehst du, in welcher Gruppe du dabei bist. Die Liste ist mit dem Team-Passwort geschützt. Die Ballgesellschaft folgt, sobald die Umfrage dafür beendet ist.", geschuetzt:"einteilung.json", ausgehaengt:"2026-11-24" },
   { art:"gang", datum:"2026-11-20", titel:"Tanzprobe für die Gang", text:"Freitag, 20.11., um 13:55 Uhr gibt es eine Tanzprobe für alle Gangmitglieder. Treffpunkt: Foyer. Bequeme Kleidung und Schuhe, in denen ihr gut tanzen könnt 🤙", ausgehaengt:"2026-11-18" },
@@ -794,7 +795,7 @@ const PLAN = [
  {d:"2026-11-24",typ:"ez",zeit:["15:20","16:05"],offen:true,sz:"Einzelprobe: I Say a Little Prayer",songs:"I Say a Little Prayer",roles:["james","helen","petra","vivian","bretl"],note:"Noch einmal Songprobe mit Frau Bretl, ab 15:20 Uhr."},
  {d:"2026-11-25",typ:"mi",zeit:["14:40","15:25"],sz:"Gesamtprobe",songs:"",roles:[],note:"Davor, 13:55–14:40, können Einzelchorproben stattfinden – nur wer dafür eingeteilt ist."},
  {d:"2026-11-27",einzel:[{song:"Show Me the Meaning of Being Lonely",lk:"Ge",roles:["erzaehlerinnen"]}],typ:"fr",sz:"Szene 2g: Die Weiße Königin hilft",songs:"Medley Like a Prayer vs. Candy Store",roles:["petra","vivian","james","phillip","weissekoenigin","rotekoenigin"],note:""},
- {d:"2026-12-04",einzel:[{song:"Three Little Birds",lk:"Br",roles:["gibbins"]}],typ:"fr",sz:"Szene 4a: Böse Welt, James wird romantisch",songs:"Elephant Love Medley",roles:[...G,"erzaehlerinnen"],note:"Petra und Vivian nur am Szenenanfang."},
+ {d:"2026-12-04",einzel:[{song:"Three Little Birds",lk:"Br",roles:["gibbins"]},{kopf:"Tanzprobe Gang · 13:55 Uhr",song:"Tanzprobe zu „Beat It“ für alle Gangmitglieder",lk:"",zeit:"13:55",roles:["gang"],gang:true}],typ:"fr",sz:"Szene 4a: Böse Welt, James wird romantisch",songs:"Elephant Love Medley",roles:[...G,"erzaehlerinnen"],note:"Petra und Vivian nur am Szenenanfang."},
  {d:"2026-12-09",typ:"mi",zeit:["14:40","15:25"],sz:"Gesamtprobe",songs:"",roles:[],note:"Davor, 13:55–14:40, können Einzelchorproben stattfinden – nur wer dafür eingeteilt ist."},
  {d:"2026-12-11",einzel:[{song:"From Now On",lk:"Ge",roles:["oberzauberer","petra","rotekoenigin","balldiva","frank","phillip"]}],typ:"fr",sz:"Opening: Mysterious Worlds · Erzählerinnen: alle Zwischentexte",text:"op.1a.1d.2a.2c.2e.4a.4c.5a",songs:"",roles:["erzaehlerinnen"],note:"Probe für die Erzählerinnen: das Opening und alle ihre Auftritte im Stück am Stück durchgehen."},
  {d:"2026-12-16",typ:"mi",zeit:["14:40","15:25"],sz:"Gesamtprobe",songs:"",roles:[],note:"Davor, 13:55–14:40, können Einzelchorproben stattfinden – nur wer dafür eingeteilt ist."},
