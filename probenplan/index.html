@@ -617,6 +617,7 @@ footer a{color:var(--muted)}
     <button class="tab" role="tab" id="tab-gesamt" data-view="gesamt" aria-controls="view-gesamt" aria-selected="true" tabindex="0">Gesamtplan</button>
     <button class="tab" role="tab" id="tab-rolle" data-view="rolle" aria-controls="view-rolle" aria-selected="false" tabindex="-1">Mein Probenplan</button>
     <button class="tab" role="tab" id="tab-karte" data-view="karte" aria-controls="view-karte" aria-selected="false" tabindex="-1">Weltenkarte</button>
+    <button class="tab" role="tab" id="tab-textbuch" data-view="textbuch" aria-controls="view-textbuch" aria-selected="false" tabindex="-1">📖 Textbuch</button>
     <button class="tab" role="tab" id="tab-infos" data-view="infos" aria-controls="view-infos" aria-selected="false" tabindex="-1">Ferien &amp; Infos</button>
   </nav>
 
@@ -653,6 +654,22 @@ footer a{color:var(--muted)}
       <p class="mapintro">Die Reise durch alle Welten des Stücks. Helen, Vivian, James und Petra sind überall dabei. Tippe eine Welt an, um ihre Szenen, Figuren und Songs zu sehen. Geprobte Welten leuchten auf, der Stern zeigt den nächsten Halt.</p>
       <div class="map" id="map"></div>
       <div class="worldcard" id="worldcard" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="view-textbuch" role="tabpanel" aria-labelledby="tab-textbuch" hidden>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Textbuch zum Lernen</h3>
+        <p class="note">Der komplette Sprechtext des Stücks, Szene für Szene. Wähle dort deine Rolle: Deine Sätze werden markiert, „Nur Stichworte“ zeigt deine Sätze mit dem Satz davor und „Abfragen“ verdeckt deinen Text zum Üben. Die Erzählerinnen können auch einzeln gewählt werden. Liedtexte stehen im Notenmaterial.</p>
+        <p class="note">Das Team-Passwort bekommst du von der Leitung. Bitte den Text nicht weitergeben.</p>
+        <p style="display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0"><a class="btn" href="szenen/" style="display:inline-block;text-decoration:none">Textbuch öffnen</a><a class="btn ghost" href="szenen/#s=*" style="display:inline-block;text-decoration:none">Ganzes Stück am Stück</a></p>
+      </div>
+      <div class="info-card">
+        <h3>Text zur nächsten Probe</h3>
+        <p class="note">Bei jeder Szenenprobe im Plan steht „📖 Text lesen“. Dieser Link öffnet genau die Szenen, die an dem Tag geprobt werden, mit deiner Rolle schon markiert.</p>
+        <p><button class="btn ghost" type="button" data-goto="rolle">Zu meinem Probenplan</button></p>
+      </div>
     </div>
   </section>
 
@@ -1164,7 +1181,7 @@ function renderRole(){
 const tabs = [...document.querySelectorAll(".tab")];
 function showView(v){
   tabs.forEach(t => { const on = t.dataset.view === v; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
-  ["gesamt","rolle","karte","infos","leitung"].forEach(k => document.getElementById("view-"+k).hidden = k !== v);
+  ["gesamt","rolle","karte","textbuch","infos","leitung"].forEach(k => document.getElementById("view-"+k).hidden = k !== v);
   if(v === "leitung") openLeitung();
 }
 tabs.forEach(t => t.addEventListener("click", () => showView(t.dataset.view)));
@@ -1521,6 +1538,7 @@ function applyHash(){
   if(h.startsWith("welt-")){ const k = h.slice(5); if(WORLDS.some(w=>w.k===k) || (k==="geheim" && secretFound)){ openWorld(k); return; } }
   if(h === "weltenkarte" || h === "karte"){ showView("karte"); return; }
   if(h === "leitung"){ showView("leitung"); document.getElementById("view-leitung").scrollIntoView(); return; }
+  if(h === "textbuch"){ showView("textbuch"); return; }
   if(h === "infos") showView("infos");
   else if(h === "mein-plan") showView("rolle");
 }

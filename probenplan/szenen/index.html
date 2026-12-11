@@ -205,7 +205,7 @@ function scenePick(){
   const sel = document.getElementById("pick");
   const fromPlan = params.get("s");
   const opts = [];
-  if(fromPlan) opts.push(`<option value="${esc(fromPlan)}">${esc(params.get("t") || "Diese Probe")}</option>`);
+  if(fromPlan && fromPlan !== "*") opts.push(`<option value="${esc(fromPlan)}">${esc(params.get("t") || "Diese Probe")}</option>`);
   opts.push(`<optgroup label="Einzelne Szenen">` + DATA.scenes.map(s => `<option value="${s.id}">${esc(s.id === "op" ? "Opening" : s.num)}: ${esc(s.title)}</option>`).join("") + `</optgroup>`);
   opts.push(`<option value="*">Ganzes Stück</option>`);
   sel.innerHTML = opts.join("");
