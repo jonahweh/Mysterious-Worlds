@@ -50,6 +50,8 @@ label.sel{display:grid;gap:4px;font-weight:600;font-size:14px}
 select{width:100%;min-width:0;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}
 .rolechips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.subchips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-left:3px solid var(--accent);background:var(--bg);border-radius:8px}
+.subchips span{font-size:13px;color:var(--muted);font-weight:600}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .modes{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--accent);border-radius:999px;overflow:hidden;width:max-content;max-width:100%}
 .modes button{border:0;background:transparent;color:var(--accent);padding:7px 14px;font-weight:600;font-size:14px;cursor:pointer}
@@ -149,6 +151,7 @@ const ROLES = {
   weissekoenigin:["Weiße Königin",["Weiße Königin"]], 
   gibbins:["Gibbins",["Gibbins","Cheshire Katze"]], balldiva:["Balldiva",["Balldiva"]], madeleine:["Madeleine",["Madeleine"]],
   sieglinde:["Sieglinde",["Sieglinde"]], erzaehlerinnen:["Erzählerinnen",["Linda","Lisa","Lina"]],
+  linda:["Linda",["Linda"],"erzaehlerinnen"], lisa:["Lisa",["Lisa"],"erzaehlerinnen"], lina:["Lina",["Lina"],"erzaehlerinnen"],
   gang:["Gang",["Gangmitglied*"]], frankjr:["Junger Frank",["Junger Frank"]], ozjr:["Junger Oberzauberer",["Junger Oberzauberer"]],
   lehrerin:["Lehrerin",["Lehrerin"]], schueler:["Schüler (80er)",["Mitschüler*"]]
 };
@@ -210,13 +213,30 @@ function scenePick(){
   if(!sel.value) sel.selectedIndex = 0;
   sel.addEventListener("change", () => { if(!fromPlan || sel.selectedIndex) ls.set("mw-textszene", sel.value); render(); });
 }
+/* Unterrollen (3. Eintrag = Gruppe): erscheinen unter ihrer Gruppe, damit z. B. jede Erzählerin einzeln üben kann */
+const SUBS = g => Object.keys(ROLES).filter(k => ROLES[k][2] === g);
 function renderChips(){
   const el = document.getElementById("chips");
-  el.innerHTML = Object.entries(ROLES).map(([k,[n]]) => `<button type="button" class="chip" data-r="${k}" aria-pressed="${roles.has(k)}">${esc(n)}</button>`).join("");
+  const chip = (k, n) => `<button type="button" class="chip" data-r="${k}" aria-pressed="${roles.has(k)}">${esc(n)}</button>`;
+  let html = Object.entries(ROLES).filter(([,v]) => !v[2]).map(([k,[n]]) => chip(k, n)).join("");
+  for(const g of Object.keys(ROLES)){
+    const subs = SUBS(g); if(!subs.length) continue;
+    const open = roles.has(g) || subs.some(k => roles.has(k));
+    if(open) html += `<div class="subchips" role="group" aria-label="${esc(ROLES[g][0])} einzeln"><span>${esc(ROLES[g][0])} einzeln:</span>${subs.map(k => chip(k, ROLES[k][0])).join("")}</div>`;
+  }
+  el.innerHTML = html;
 }
 document.getElementById("chips").addEventListener("click", ev => {
   const b = ev.target.closest("[data-r]"); if(!b) return;
-  roles.has(b.dataset.r) ? roles.delete(b.dataset.r) : roles.add(b.dataset.r);
+  const r = b.dataset.r, grp = ROLES[r][2];
+  if(roles.has(r)){
+    roles.delete(r);
+    if(!grp) SUBS(r).forEach(k => roles.delete(k));
+  }else{
+    roles.add(r);
+    if(grp) roles.delete(grp);              // einzelne Erzählerin statt alle
+    else SUBS(r).forEach(k => roles.delete(k));
+  }
   ls.set("mw-rollen", [...roles].join("."));
   renderChips(); render();
 });
