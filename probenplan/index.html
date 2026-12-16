@@ -715,7 +715,7 @@ footer a{color:var(--muted)}
       </div>
       <div class="info-card">
         <h3>So funktioniert der Plan</h3>
-        <p class="note">Die Gesamtproben am Mittwoch organisiert Frau Geyer: Sie gelten für alle Beteiligten, auch für die Schauspieler. Welche Lieder dran sind, sagt Frau Geyer. In den Szenenproben stehen nur die Rollen, die in der Szene Text haben. Szene 6 (Finale) wird noch geschrieben.</p>
+        <p class="note">Die Gesamtproben am Mittwoch organisiert Frau Geyer: Sie gelten für alle Beteiligten, auch für die Schauspieler. Welche Lieder dran sind, sagt Frau Geyer. In den Szenenproben stehen nur die Rollen, die in der Szene Text haben. Das Finale (Szene 6) steht jetzt auch im Textbuch.</p>
       </div>
     </div>
   </section>
@@ -767,7 +767,7 @@ footer a{color:var(--muted)}
 /* Gleiche Web-App wie Reservierung und Einlass: speichert die Probenabsagen im Blatt „Absagen“ */
 const API = "https://script.google.com/macros/s/AKfycbwgUbcjS_n4vmYI7qf6ybIBeDyczOVHR56IyaTWk48RjCcIWJrpeshd6ScZKQHLKOqiKA/exec";
 /* ===== Stand & Aushang – hier werden spontane Änderungen eingetragen ===== */
-const STAND = "2026-12-10";
+const STAND = "2026-12-16";
 // art: "ausfall" | "verschoben" | "info" | "neu"; datum: betroffener Termin (ISO) oder "" für allgemeine Hinweise
 const AUSHANG = [
   { art:"info", datum:"", bis:"2026-12-13", titel:"Umfragen nochmal offen bis Sonntag, 13.12., 23:59 Uhr", text:"Für das Gefolge der Königinnen, die Ballgesellschaft und die 80er-Highschool suchen wir noch Leute! Trag dich unten auf den Tafeln ein. Wer schon eingetragen ist, bleibt dabei. Jede und jeder macht höchstens bei zwei Gruppen mit.", ausgehaengt:"2026-12-10" },
@@ -819,7 +819,7 @@ const PLAN = [
  {d:"2026-12-16",typ:"mi",zeit:["14:40","15:25"],sz:"Gesamtprobe",songs:"",roles:[],note:"Davor, 13:55–14:40, können Einzelchorproben stattfinden – nur wer dafür eingeteilt ist."},
  {d:"2026-12-18",einzel:[{song:"Once Upon a December",lk:"Ge",roles:["frank","phillip"]}],typ:"fr",sz:"Szene 4b: Big big Trouble",songs:"Beat It",roles:[...G,"gang"],note:""},
  {d:"2026-12-24",bis:"2027-01-08",typ:"fe",sz:"Weihnachtsferien – keine Proben"},
- {d:"2027-01-15",einzel:[{frei:true}],typ:"fr",sz:"Szene 5b: Der Nährboden für Franks Unzufriedenheit",songs:"One Last Time, From Now On",roles:[...G,"phillip","frank","oberzauberer"],note:"Szene 6 (Finale) wird noch geschrieben, der Termin dafür kommt in den Aushang."},
+ {d:"2027-01-15",einzel:[{frei:true}],typ:"fr",sz:"Szene 5b: Der Nährboden für Franks Unzufriedenheit",songs:"One Last Time, From Now On",roles:[...G,"phillip","frank","oberzauberer"],note:"Das Finale (Szene 6) steht jetzt im Textbuch. Der Probentermin dafür kommt in den Aushang."},
  {d:"2027-01-17",bis:"2027-01-20",typ:"fa",sz:"Probenfahrt nach Agatharied",text:"3a.3b-1.2f.4c.5a",songs:"",roles:[],note:"Alle Beteiligten fahren mit. Wer im Stück mitspielt, fährt schon am Sonntag, 17.01. Wer nur im Chor ist, kommt am Montag, 18.01., nach. Zurück am Mittwoch, 20.01. Ausführlich geprobt werden dort unter anderem die Szenen, die sonst dienstags dran gewesen wären: 3a, 3b (erster Teil), 2f, 4c und 5a."},
  {d:"2027-02-20",typ:"pt",zeit:["09:00","17:00"],sz:"Probensamstag",songs:"",roles:[],note:"Den ganzen Tag Probe mit allen Beteiligten des Musicals."},
  {d:"2027-03-17",typ:"auf",sz:"Aufführung 1",songs:"",roles:[],note:"Uhrzeit und Ort folgen."},
