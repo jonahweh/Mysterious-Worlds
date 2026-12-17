@@ -767,7 +767,7 @@ footer a{color:var(--muted)}
 /* Gleiche Web-App wie Reservierung und Einlass: speichert die Probenabsagen im Blatt „Absagen“ */
 const API = "https://script.google.com/macros/s/AKfycbwgUbcjS_n4vmYI7qf6ybIBeDyczOVHR56IyaTWk48RjCcIWJrpeshd6ScZKQHLKOqiKA/exec";
 /* ===== Stand & Aushang – hier werden spontane Änderungen eingetragen ===== */
-const STAND = "2026-12-16";
+const STAND = "2026-12-17";
 // art: "ausfall" | "verschoben" | "info" | "neu"; datum: betroffener Termin (ISO) oder "" für allgemeine Hinweise
 const AUSHANG = [
   { art:"info", datum:"", bis:"2026-12-13", titel:"Umfragen nochmal offen bis Sonntag, 13.12., 23:59 Uhr", text:"Für das Gefolge der Königinnen, die Ballgesellschaft und die 80er-Highschool suchen wir noch Leute! Trag dich unten auf den Tafeln ein. Wer schon eingetragen ist, bleibt dabei. Jede und jeder macht höchstens bei zwei Gruppen mit.", ausgehaengt:"2026-12-10" },
@@ -800,9 +800,9 @@ const G = ["helen","vivian","james","petra"];
 // typ: fr | di | mi | pl | fe
 const PLAN = [
  {d:"2026-10-14",typ:"mi",zeit:["13:55","15:25"],sz:"Gesamtprobe",songs:"",roles:[],note:""},
- {d:"2026-10-16",typ:"fr",zeit:["11:30","13:00"],ort:"Aula",sz:"Szene 1d: Oberzauberer über Phillips Verschwinden informieren · Szene 2c: Introduction der Roten Königin",songs:"",roles:[...G,"oberzauberer","rotekoenigin","weissekoenigin","erzaehlerinnen"],note:"Start mit zwei Sprechszenen ohne Songs."},
- {d:"2026-10-23",einzel:[{song:"Respect",lk:"Ge",roles:["petra"]}],typ:"fr",sz:"Szene 1a: Kessel brauen (mit Reprise) · Szene 1c: Franks Turm mit Phillip",songs:"Mysterious Worlds (Reprise), Once Upon a December",roles:["frank","lutzi","phillip","erzaehlerinnen"],note:"Beide Szenen spielen in Franks Turm."},
- {d:"2026-10-27",einzel:[{song:"Elephant Love Medley (Ansingen)",lk:"Ge",zeit:"15:30",roles:["helen","james"]}],typ:"di",sz:"Szene 2a: Cheshire Katze · Szene 3c: Madi und Sigi",songs:"Three Little Birds",roles:["phillip","gibbins","erzaehlerinnen","madeleine","sieglinde"],note:"Phillip ist in beiden Szenen dabei. Bei Madi und Sigi die gereimten Wechselpassagen im Rhythmus proben."},
+ {d:"2026-10-16",typ:"fr",zeit:["11:30","13:00"],ort:"Aula",sz:"Szene 1d: Phillip ist verschwunden · Szene 2c: Auftritt der Roten Königin",songs:"",roles:[...G,"oberzauberer","rotekoenigin","weissekoenigin","erzaehlerinnen"],note:"Start mit zwei Sprechszenen ohne Songs."},
+ {d:"2026-10-23",einzel:[{song:"Respect",lk:"Ge",roles:["petra"]}],typ:"fr",sz:"Szene 1a: Kessel brauen (mit Reprise) · Szene 1c: In Franks Turm",songs:"Mysterious Worlds (Reprise), Once Upon a December",roles:["frank","lutzi","phillip","erzaehlerinnen"],note:"Beide Szenen spielen in Franks Turm."},
+ {d:"2026-10-27",einzel:[{song:"Elephant Love Medley (Ansingen)",lk:"Ge",zeit:"15:30",roles:["helen","james"]}],typ:"di",sz:"Szene 2a: Die grinsende Katze · Szene 3c: Madi und Sigi",songs:"Three Little Birds",roles:["phillip","gibbins","erzaehlerinnen","madeleine","sieglinde"],note:"Phillip ist in beiden Szenen dabei. Bei Madi und Sigi die gereimten Wechselpassagen im Rhythmus proben."},
  {d:"2026-10-30",einzel:[{song:"Like a Prayer",lk:"Br",roles:["weissekoenigin"]}],typ:"fr",sz:"Szene 1b: Zuhause bei Vivian",songs:"I Say A Little Prayer",roles:["james","helen","petra","vivian"],note:""},
  {d:"2026-11-02",bis:"2026-11-06",typ:"fe",sz:"Herbstferien – keine Proben"},
  {d:"2026-11-10",typ:"di",sz:"Szene 2b: Ankunft der Gruppe",songs:"Candy Store",roles:[...G,"rotekoenigin","weissekoenigin","gibbins"],note:"Einsätze der Bigband mit dem Licht abstimmen."},
@@ -812,14 +812,14 @@ const PLAN = [
  {d:"2026-11-20",einzel:[{song:"I Say a Little Prayer",lk:"Br",roles:["james","helen","petra","vivian"]},{kopf:"Tanzprobe Gang · 13:55 Uhr · Treffpunkt Foyer",song:"Tanzprobe für alle Gangmitglieder",lk:"",zeit:"13:55",roles:["gang"],gang:true}],typ:"fr",sz:"Szene 3b: Balldiva, ab Frank & Lutzi bis Szenenende",songs:"Walzer / Ballmusik",roles:["balldiva","frank","lutzi","phillip"],note:"Längste Szene, daher zwei Termine."},
  {d:"2026-11-24",typ:"ez",zeit:["15:20","16:05"],offen:true,sz:"Einzelprobe: I Say a Little Prayer",songs:"I Say a Little Prayer",roles:["james","helen","petra","vivian","bretl"],note:"Noch einmal Songprobe mit Frau Bretl, ab 15:20 Uhr."},
  {d:"2026-11-25",typ:"mi",zeit:["14:40","15:25"],sz:"Gesamtprobe",songs:"",roles:[],note:"Davor, 13:55–14:40, können Einzelchorproben stattfinden – nur wer dafür eingeteilt ist."},
- {d:"2026-11-27",einzel:[{song:"Show Me the Meaning of Being Lonely",lk:"Ge",roles:["erzaehlerinnen"]}],typ:"fr",sz:"Szene 2g: Die Weiße Königin hilft",songs:"Medley Like a Prayer vs. Candy Store",roles:["petra","vivian","james","phillip","weissekoenigin","rotekoenigin"],note:""},
- {d:"2026-12-04",einzel:[{song:"Three Little Birds",lk:"Br",roles:["gibbins"]},{kopf:"Tanzprobe Gang · 13:55 Uhr",song:"Tanzprobe zu „Beat It“ für alle Gangmitglieder",lk:"",zeit:"13:55",roles:["gang"],gang:true}],typ:"fr",sz:"Szene 4a: Böse Welt, James wird romantisch",songs:"Elephant Love Medley",roles:[...G,"erzaehlerinnen"],note:"Petra und Vivian nur am Szenenanfang."},
+ {d:"2026-11-27",einzel:[{song:"Show Me the Meaning of Being Lonely",lk:"Ge",roles:["erzaehlerinnen"]}],typ:"fr",sz:"Szene 2g: Hilfe von der Weißen Königin",songs:"",roles:["petra","vivian","james","phillip","weissekoenigin","rotekoenigin"],note:""},
+ {d:"2026-12-04",einzel:[{song:"Three Little Birds",lk:"Br",roles:["gibbins"]},{kopf:"Tanzprobe Gang · 13:55 Uhr",song:"Tanzprobe zu „Beat It“ für alle Gangmitglieder",lk:"",zeit:"13:55",roles:["gang"],gang:true}],typ:"fr",sz:"Szene 4a: James wird romantisch",songs:"Elephant Love Medley",roles:[...G,"erzaehlerinnen"],note:"Petra und Vivian nur am Szenenanfang."},
  {d:"2026-12-09",typ:"mi",zeit:["14:40","15:25"],sz:"Gesamtprobe",songs:"",roles:[],note:"Davor, 13:55–14:40, können Einzelchorproben stattfinden – nur wer dafür eingeteilt ist."},
  {d:"2026-12-11",einzel:[{song:"From Now On",lk:"Ge",roles:["oberzauberer","petra","rotekoenigin","balldiva","frank","phillip"]}],typ:"fr",sz:"Opening: Mysterious Worlds · Erzählerinnen: alle Zwischentexte",text:"op.1a.1d.2a.2c.2e.4a.4c.5a",songs:"",roles:["erzaehlerinnen"],note:"Probe für die Erzählerinnen: das Opening und alle ihre Auftritte im Stück am Stück durchgehen."},
  {d:"2026-12-16",typ:"mi",zeit:["14:40","15:25"],sz:"Gesamtprobe",songs:"",roles:[],note:"Davor, 13:55–14:40, können Einzelchorproben stattfinden – nur wer dafür eingeteilt ist."},
- {d:"2026-12-18",einzel:[{song:"Once Upon a December",lk:"Ge",roles:["frank","phillip"]}],typ:"fr",sz:"Szene 4b: Big big Trouble",songs:"Beat It",roles:[...G,"gang"],note:""},
+ {d:"2026-12-18",einzel:[{song:"Once Upon a December",lk:"Ge",roles:["frank","phillip"]}],typ:"fr",sz:"Szene 4b: Big Big Trouble",songs:"Beat It",roles:[...G,"gang"],note:""},
  {d:"2026-12-24",bis:"2027-01-08",typ:"fe",sz:"Weihnachtsferien – keine Proben"},
- {d:"2027-01-15",einzel:[{frei:true}],typ:"fr",sz:"Szene 5b: Der Nährboden für Franks Unzufriedenheit",songs:"One Last Time, From Now On",roles:[...G,"phillip","frank","oberzauberer"],note:"Das Finale (Szene 6) steht jetzt im Textbuch. Der Probentermin dafür kommt in den Aushang."},
+ {d:"2027-01-15",einzel:[{frei:true}],typ:"fr",sz:"Szene 5b: Wie alles begann",songs:"From Now On",roles:[...G,"phillip","frank","oberzauberer"],note:"Das Finale (Szene 6) steht jetzt im Textbuch. Der Probentermin dafür kommt in den Aushang."},
  {d:"2027-01-17",bis:"2027-01-20",typ:"fa",sz:"Probenfahrt nach Agatharied",text:"3a.3b-1.2f.4c.5a",songs:"",roles:[],note:"Alle Beteiligten fahren mit. Wer im Stück mitspielt, fährt schon am Sonntag, 17.01. Wer nur im Chor ist, kommt am Montag, 18.01., nach. Zurück am Mittwoch, 20.01. Ausführlich geprobt werden dort unter anderem die Szenen, die sonst dienstags dran gewesen wären: 3a, 3b (erster Teil), 2f, 4c und 5a."},
  {d:"2027-02-20",typ:"pt",zeit:["09:00","17:00"],sz:"Probensamstag",songs:"",roles:[],note:"Den ganzen Tag Probe mit allen Beteiligten des Musicals."},
  {d:"2027-03-17",typ:"auf",sz:"Aufführung 1",songs:"",roles:[],note:"Uhrzeit und Ort folgen."},
@@ -835,9 +835,9 @@ const WORLDS = [
     figuren:["phillip","frank","lutzi","oberzauberer","erzaehlerinnen"],
     songs:["Mysterious Worlds (Opening + Reprise)","I Say A Little Prayer","Once Upon a December"] },
   { k:"wunder", name:"Wunderland", sub:"Reich der Königinnen", color:"var(--w-wunder)", x:268, y:78,
-    text:"Eine grinsende Cheshire Katze, die Rote Königin, ihr Spion Gibbins und eine Weiße Königin, die der Gruppe hilft.",
+    text:"Eine grinsende Katze, die Rote Königin, ihr Spion Gibbins und eine Weiße Königin, die der Gruppe hilft.",
     figuren:["rotekoenigin","weissekoenigin","gibbins"],
-    songs:["Three Little Birds","Candy Store","Respect","Like a Prayer","Medley Like a Prayer vs. Candy Store"] },
+    songs:["Three Little Birds","Candy Store","Respect","Like a Prayer"] },
   { k:"ball", name:"Ballsaal", sub:"Die lange Nacht der Tänze", color:"var(--w-ball1)", x:442, y:104,
     text:"Kronleuchter, Walzer und eine Balldiva. Frank und Lutzi tauchen auch auf. Die längste Szene des Stücks, deshalb zwei Proben.",
     figuren:["balldiva","frank","lutzi"],
@@ -847,12 +847,12 @@ const WORLDS = [
     figuren:["madeleine","sieglinde","phillip"],
     songs:[] },
   { k:"boese", name:"Böse Welt", sub:"Sturm & Gang", color:"var(--w-boese)", x:442, y:368,
-    text:"Gewitter, eine Gang und Big big Trouble. Mittendrin wird James romantisch, und dann heißt es: entkommen!",
+    text:"Gewitter, zwei Gangs und Big Big Trouble. Mittendrin wird James romantisch, und dann heißt es: entkommen!",
     figuren:["gang"],
     songs:["Elephant Love Medley","Beat It"] },
   { k:"hs", name:"High School", sub:"Die 80er", color:"var(--w-neon1)", x:268, y:392,
     text:"Neonlicht, Pausengong und Chemieunterricht: Die Freunde landen in der Vergangenheit und treffen den jungen Frank und seinen Bruder.",
-    figuren:["frankjr","ozjr","lehrerin","schueler","frank","oberzauberer"], songs:["Show Me the Meaning of Being Lonely","One Last Time","From Now On"] },
+    figuren:["frankjr","ozjr","lehrerin","schueler","frank","oberzauberer"], songs:["Show Me the Meaning of Being Lonely","From Now On"] },
   { k:"premiere", name:"Premiere", sub:"Mi 17. & Do 18. März 2027", color:"var(--w-wueste)", x:100, y:330,
     text:"Das Ziel der Reise: Alle Welten kommen zusammen auf die Bühne. Uhrzeit und Ort folgen im Aushang.",
     figuren:[], songs:[] }

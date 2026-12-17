@@ -152,8 +152,8 @@ const ROLES = {
   gibbins:["Gibbins",["Gibbins","Cheshire Katze"]], balldiva:["Balldiva",["Balldiva"]], madeleine:["Madeleine",["Madeleine"]],
   sieglinde:["Sieglinde",["Sieglinde"]], erzaehlerinnen:["Erzählerinnen",["Linda","Lisa","Lina"]],
   linda:["Linda",["Linda"],"erzaehlerinnen"], lisa:["Lisa",["Lisa"],"erzaehlerinnen"], lina:["Lina",["Lina"],"erzaehlerinnen"],
-  gang:["Gang",["Gangmitglied*"]], frankjr:["Junger Frank",["Junger Frank"]], ozjr:["Junger Oberzauberer",["Junger Oberzauberer"]],
-  lehrerin:["Lehrerin",["Lehrerin"]], schueler:["Schüler (80er)",["Mitschüler*"]]
+  gang:["Gang",["Donnerkeil*","Nebelkrähe*","Gangmitglied*"]], frankjr:["Junger Frank",["Junger Frank"]], ozjr:["Junger Oberzauberer",["Junger Oberzauberer"]],
+  lehrerin:["Lehrerin",["Lehrerin"]], schueler:["Schüler (80er)",["Schüler *","Mitschüler*"]]
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ls = {
@@ -314,7 +314,7 @@ function render(){
     html += `<section class="scene" style="--wc:${s.wc}">
       <div class="sc-num">${esc(s.id === "op" ? "Vor Szene 1a" : s.num)}</div>
       <h2>${esc(s.title)}</h2>
-      <p class="cast"><b>Auf der Bühne:</b> ${esc(s.cast)}</p>
+      <p class="cast"><b>Auf der Bühne:</b> ${esc(s.cast)}${s.ens ? ` · <b>Ensemble:</b> ${esc(s.ens)}` : ""}</p>
       ${label ? `<p class="part">${esc(label)}</p>` : ""}
       ${body}</section>`;
   });
