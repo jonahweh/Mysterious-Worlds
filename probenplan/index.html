@@ -571,7 +571,7 @@ footer a{color:var(--muted)}
     <p class="wl-lede">Schön, dass du dabei bist! Ab jetzt ist das hier deine Zentrale fürs Musical: Hier stehen alle Proben, alle Änderungen und alles, was du für deine Rolle brauchst. Gemeinsam reisen wir in den nächsten Monaten durch sechs Welten – bis zur Premiere am 17. März.</p>
     <ol class="wl-steps">
       <li><b>Rolle wählen</b><span>Unter „Mein Probenplan“ deine Rolle antippen – dann siehst du nur deine Termine und kannst sie in deinen Kalender holen.</span><button class="linkbtn" type="button" data-goto="rolle">Rolle wählen</button></li>
-      <li><b>Aushang lesen</b><span>Der gelbe Aushang direkt hier drunter zeigt, was neu ist. Bis Sonntag, 13.12., laufen dort nochmal Umfragen für Gefolge, Ballgesellschaft und 80er-Highschool – trag dich ein!</span><a class="linkbtn" href="#aushang">Zum Aushang</a></li>
+      <li><b>Aushang lesen</b><span>Der gelbe Aushang direkt hier drunter zeigt, was neu ist. Bis Sonntag, 10.01., suchen wir dort Leute für den Tanz zu „Sweet Dreams“ – trag dich ein!</span><a class="linkbtn" href="#aushang">Zum Aushang</a></li>
       <li><b>Kannst du mal nicht?</b><span>Bei jeder Probe auf „Ich kann nicht“ tippen. Deinen Text zum Lernen findest du bei jeder Szenenprobe unter „Text lesen“.</span><a class="linkbtn" href="../downloads/mysterious-worlds-website-anleitung.pdf" target="_blank" rel="noopener">Anleitung (PDF)</a></li>
     </ol>
     <p class="wl-sign">Wir freuen uns riesig auf die gemeinsame Zeit! 🎭 Eure Musical-Leitung</p>
@@ -767,9 +767,10 @@ footer a{color:var(--muted)}
 /* Gleiche Web-App wie Reservierung und Einlass: speichert die Probenabsagen im Blatt „Absagen“ */
 const API = "https://script.google.com/macros/s/AKfycbwgUbcjS_n4vmYI7qf6ybIBeDyczOVHR56IyaTWk48RjCcIWJrpeshd6ScZKQHLKOqiKA/exec";
 /* ===== Stand & Aushang – hier werden spontane Änderungen eingetragen ===== */
-const STAND = "2026-12-17";
+const STAND = "2026-12-22";
 // art: "ausfall" | "verschoben" | "info" | "neu"; datum: betroffener Termin (ISO) oder "" für allgemeine Hinweise
 const AUSHANG = [
+  { art:"neu", datum:"", bis:"2027-01-10", titel:"Gesucht: 5 bis 7 Leute für den Tanz zu „Sweet Dreams“", text:"Für eine kleine Choreo suchen wir Seitendarstellerinnen und Seitendarsteller. Trag dich unten auf der Tafel ein, bis Sonntag, 10.01., 23:59 Uhr.", ausgehaengt:"2026-12-22" },
   { art:"info", datum:"", bis:"2026-12-13", titel:"Umfragen nochmal offen bis Sonntag, 13.12., 23:59 Uhr", text:"Für das Gefolge der Königinnen, die Ballgesellschaft und die 80er-Highschool suchen wir noch Leute! Trag dich unten auf den Tafeln ein. Wer schon eingetragen ist, bleibt dabei. Jede und jeder macht höchstens bei zwei Gruppen mit.", ausgehaengt:"2026-12-10" },
   { art:"gang", datum:"2026-12-04", titel:"Nochmal Tanzprobe für die Gang: Beat It", text:"Diesen Freitag, 04.12., um 13:55 Uhr gibt es wieder eine Tanzprobe für alle Gangmitglieder – diesmal zu „Beat It“. Bequeme Kleidung und Schuhe, in denen ihr gut tanzen könnt 🤙", ausgehaengt:"2026-12-01" },
   { art:"info", datum:"", titel:"Einteilung: Gang", text:"Die Gang steht! Hier siehst du, wer dabei ist. Die Liste ist mit dem Team-Passwort geschützt. Gefolge, Ballgesellschaft und 80er-Highschool folgen, sobald die Umfragen am Sonntag beendet sind.", geschuetzt:"einteilung.json", ausgehaengt:"2026-12-10" },
@@ -1774,6 +1775,8 @@ $a("welcome-x").onclick = () => { $a("welcome").hidden = true; lsSet("mw-willkom
 /* ===== „Ich bin dabei“-Umfragen (Gang, Ballgesellschaft, 80er-Highschool) ===== */
 // Neue Umfrage = neuer Eintrag hier; das Script (ab Version 12) braucht dafür kein Update.
 const JOIN_POLLS = [
+  { id:"sweetdreams", label:"Sweet-Dreams-Tanz", dativ:"dem Tanz zu „Sweet Dreams“", emoji:"🌙", titel:"Wer tanzt bei „Sweet Dreams“ mit?", max:7, gesucht:"5 bis 7 Leute", bis:"2027-01-10", fristText:"Sonntag, 10.01., 23:59 Uhr",
+    text:"Ein kleines Tanzensemble, ein Song, kein Gesang: „Sweet Dreams“ wird rein instrumental gespielt, und ihr zeigt dazu in der Bibliothek bei Madi und Sigi eine kurze Choreo. Gesucht sind Seitendarstellerinnen und Seitendarsteller, die Lust aufs Tanzen haben. Geprobt wird auf der Probenfahrt in Agatharied." },
   { id:"ball", label:"Ballgesellschaft", dativ:"der Ballgesellschaft", emoji:"💃", titel:"Wer macht bei der Ballgesellschaft mit?", max:15, bis:"2026-12-13", fristText:"Sonntag, 13.12., 23:59 Uhr", nochmal:true,
     text:"Prächtige Roben, fest geschnürte Mieder, ganz viel Anmut: Ihr seid die feine Gesellschaft auf der „Langen Nacht der Tänze“ der Balldiva. Ihr knickst, tanzt Walzer, raunt empört, als die Freunde im falschen Aufzug hereinplatzen – und tragt am Ende Tütüs. Perfekt für alle, die gern tanzen und übertrieben vornehm spielen." },
   { id:"highschool", label:"80er-Highschool", dativ:"der 80er-Highschool", emoji:"📼", titel:"Wer macht bei der 80er-Highschool mit?", max:15, bis:"2026-12-13", fristText:"Sonntag, 13.12., 23:59 Uhr", nochmal:true,
@@ -1793,7 +1796,7 @@ function joinPoll(cfg){
     <p class="tafel-p">${esc(cfg.text)}</p>
     ${cfg.nochmal ? `<p class="tafel-p"><b>Nochmal geöffnet!</b> Hier brauchen wir noch Leute. Wer schon eingetragen ist, bleibt dabei.</p>` : ""}<p class="tafel-frist" id="${P("frist")}">Eintragen bis <b>${esc(cfg.fristText || "Sonntag, 22.11., abends")}</b></p>
     <p class="tafel-p" id="${P("closed")}" hidden><b>Die Umfrage ist beendet.</b> Die Einteilung kommt in den Aushang.</p>
-    <p class="tafel-p">Gesucht: <b>etwa ${cfg.max} Leute</b>. Du darfst auch bei einer anderen Gruppe dabei sein – aber jede und jeder höchstens bei zwei, damit alle zum Zug kommen.</p>
+    <p class="tafel-p">Gesucht: <b>${esc(cfg.gesucht || `etwa ${cfg.max} Leute`)}</b>. Du darfst auch bei einer anderen Gruppe dabei sein – aber jede und jeder höchstens bei zwei, damit alle zum Zug kommen.</p>
     <form id="${P("form")}" novalidate>
       <div class="umf-row"><input type="text" id="${P("name")}" maxlength="60" autocomplete="name" placeholder="Vor- und Nachname" aria-label="Dein Name"><button class="umf-btn" type="submit" id="${P("send")}">Ich bin dabei</button></div>
       <p class="umf-st" id="${P("st")}"></p>
