@@ -767,21 +767,21 @@ footer a{color:var(--muted)}
 /* Gleiche Web-App wie Reservierung und Einlass: speichert die Probenabsagen im Blatt „Absagen“ */
 const API = "https://script.google.com/macros/s/AKfycbwgUbcjS_n4vmYI7qf6ybIBeDyczOVHR56IyaTWk48RjCcIWJrpeshd6ScZKQHLKOqiKA/exec";
 /* ===== Stand & Aushang – hier werden spontane Änderungen eingetragen ===== */
-const STAND = "2026-12-22";
+const STAND = "2026-12-23";
 // art: "ausfall" | "verschoben" | "info" | "neu"; datum: betroffener Termin (ISO) oder "" für allgemeine Hinweise
 const AUSHANG = [
   { art:"neu", datum:"", bis:"2027-01-10", titel:"Gesucht: 5 bis 7 Leute für den Tanz zu „Sweet Dreams“", text:"Für eine kleine Choreo suchen wir Seitendarstellerinnen und Seitendarsteller. Trag dich unten auf der Tafel ein, bis Sonntag, 10.01., 23:59 Uhr.", ausgehaengt:"2026-12-22" },
-  { art:"info", datum:"", bis:"2026-12-13", titel:"Umfragen nochmal offen bis Sonntag, 13.12., 23:59 Uhr", text:"Für das Gefolge der Königinnen, die Ballgesellschaft und die 80er-Highschool suchen wir noch Leute! Trag dich unten auf den Tafeln ein. Wer schon eingetragen ist, bleibt dabei. Jede und jeder macht höchstens bei zwei Gruppen mit.", ausgehaengt:"2026-12-10" },
-  { art:"gang", datum:"2026-12-04", titel:"Nochmal Tanzprobe für die Gang: Beat It", text:"Diesen Freitag, 04.12., um 13:55 Uhr gibt es wieder eine Tanzprobe für alle Gangmitglieder – diesmal zu „Beat It“. Bequeme Kleidung und Schuhe, in denen ihr gut tanzen könnt 🤙", ausgehaengt:"2026-12-01" },
-  { art:"info", datum:"", titel:"Einteilung: Gang", text:"Die Gang steht! Hier siehst du, wer dabei ist. Die Liste ist mit dem Team-Passwort geschützt. Gefolge, Ballgesellschaft und 80er-Highschool folgen, sobald die Umfragen am Sonntag beendet sind.", geschuetzt:"einteilung.json", ausgehaengt:"2026-12-10" },
-  { art:"gang", datum:"2026-11-20", titel:"Tanzprobe für die Gang", text:"Freitag, 20.11., um 13:55 Uhr gibt es eine Tanzprobe für alle Gangmitglieder. Treffpunkt: Foyer. Bequeme Kleidung und Schuhe, in denen ihr gut tanzen könnt 🤙", ausgehaengt:"2026-11-18" },
+  { archiv:true, art:"info", datum:"", bis:"2026-12-13", titel:"Umfragen nochmal offen bis Sonntag, 13.12., 23:59 Uhr", text:"Für das Gefolge der Königinnen, die Ballgesellschaft und die 80er-Highschool suchen wir noch Leute! Trag dich unten auf den Tafeln ein. Wer schon eingetragen ist, bleibt dabei. Jede und jeder macht höchstens bei zwei Gruppen mit.", ausgehaengt:"2026-12-10" },
+  { archiv:true, art:"gang", datum:"2026-12-04", titel:"Nochmal Tanzprobe für die Gang: Beat It", text:"Diesen Freitag, 04.12., um 13:55 Uhr gibt es wieder eine Tanzprobe für alle Gangmitglieder – diesmal zu „Beat It“. Bequeme Kleidung und Schuhe, in denen ihr gut tanzen könnt 🤙", ausgehaengt:"2026-12-01" },
+  { archiv:true, art:"info", datum:"", titel:"Einteilung: Gang", text:"Die Gang steht! Hier siehst du, wer dabei ist. Die Liste ist mit dem Team-Passwort geschützt. Gefolge, Ballgesellschaft und 80er-Highschool folgen, sobald die Umfragen am Sonntag beendet sind.", geschuetzt:"einteilung.json", ausgehaengt:"2026-12-10" },
+  { archiv:true, art:"gang", datum:"2026-11-20", titel:"Tanzprobe für die Gang", text:"Freitag, 20.11., um 13:55 Uhr gibt es eine Tanzprobe für alle Gangmitglieder. Treffpunkt: Foyer. Bequeme Kleidung und Schuhe, in denen ihr gut tanzen könnt 🤙", ausgehaengt:"2026-11-18" },
   { art:"ausfall", archiv:true, datum:"", titel:"Dienstagsproben finden ab jetzt nicht mehr statt", text:"Einige Darsteller haben dienstags noch Nachmittagsunterricht, deshalb fallen alle Dienstagsproben weg. Diese Szenen hätten dienstags geprobt werden sollen:",
     liste:[["Szene 3a: Ballsaal · Szene 3b: Balldiva (bis Frank & Lutzi auftauchen)","Helen, James, Petra, Vivian, Phillip, Balldiva"],
            ["Szene 2f: Wiedersehen mit Phillip & Wanderung","Helen, James, Petra, Vivian, Phillip"],
            ["Szene 4c: Entkommen","Helen, Petra, Vivian, Phillip, Frank, Erzählerinnen"],
            ["Szene 5a: 80er-Highschool-Welt","Helen, James, Petra, Vivian, Phillip, Junger Frank, Junger Oberzauberer, Lehrerin, Schüler (80er), Erzählerinnen"]],
     text2:"Sie werden ausführlich auf den Probentagen in Agatharied (17.–20.01.2027) geprobt.", ausgehaengt:"2026-11-11" },
-  { art:"info", datum:"2026-11-11", titel:"Gesamtprobe am Mittwoch, 11.11., findet ganz normal statt", text:"Die Chorprobe mit Frau Geyer ist wie geplant von 14:40 bis 15:25 Uhr – für alle Mitwirkenden, auch die Schauspieler.", ausgehaengt:"2026-11-10" },
+  { archiv:true, art:"info", datum:"2026-11-11", titel:"Gesamtprobe am Mittwoch, 11.11., findet ganz normal statt", text:"Die Chorprobe mit Frau Geyer ist wie geplant von 14:40 bis 15:25 Uhr – für alle Mitwirkenden, auch die Schauspieler.", ausgehaengt:"2026-11-10" },
 ];
 
 /* ===== Rollen ===== */
@@ -1681,7 +1681,7 @@ function umfRender(){
     $a("umf-st-" + k).textContent = full ? "schon voll" : "noch Plätze frei";
   });
 }
-const GEFOLGE_TAFEL = true; // nochmal geöffnet bis So 13.12.
+const GEFOLGE_TAFEL = false; // Umfrage beendet (13.12.)
 async function umfLoad(){
   if(!GEFOLGE_TAFEL){ $a("umfrage").hidden = true; return; }
   try{
@@ -1861,6 +1861,13 @@ function joinPoll(cfg){
 JOIN_POLLS.forEach(joinPoll);
 
 /* Umfrage-Ergebnis für die Leitung */
+// Laufende Umfragen aus JOIN_POLLS zuerst – auch wenn sich noch niemand eingetragen hat
+function leitGroups(r){
+  const gs = (r.groups || []).slice();
+  JOIN_POLLS.forEach(c => { if(NOW <= at(c.bis, "23:59") && !gs.some(g => g.id === c.id)) gs.push({ id:c.id, label:c.label, max:c.max, open:true, list:[] }); });
+  const rank = g => { const c = JOIN_POLLS.find(x => x.id === g.id); return c && NOW <= at(c.bis, "23:59") ? 0 : 1; };
+  return gs.sort((a, b) => rank(a) - rank(b));
+}
 async function loadUmfrageLeitung(){
   const box = $a("leit-umf");
   try{
@@ -1874,10 +1881,7 @@ async function loadUmfrageLeitung(){
         <span class="lu-hint">${hint}</span>
         ${n ? `<ol>${list.map(x => `<li>${esc(x.name)}${x.am ? ` <span class="lu-hint">${esc(x.am)}</span>` : ""}</li>`).join("")}</ol>` : '<span class="lu-hint">Noch keine Stimmen.</span>'}</div>`;
     };
-    box.innerHTML = `<div class="leit-umf"><h3>Umfrage: Gefolge Rote oder Weiße Königin${!r.open || umfVorbei() ? " · beendet" : ` · läuft bis ${WD[parse(UMF_BIS).getDay()]} ${dm(UMF_BIS)} abends`}</h3>
-      <div class="lu-cols">${col("rot", r.rot)}${col("weiss", r.weiss)}</div>
-      <span class="lu-hint">${r.rot.length + r.weiss.length} ${r.rot.length + r.weiss.length === 1 ? "Stimme" : "Stimmen"}. Alles steht auch im Blatt „Umfrage“ der Tabelle; dort lässt sich die Umfrage unter „Einstellungen“ beenden.</span></div>
-      ${(r.groups || []).map(g => { const n = g.list.length, pct = Math.min(100, n / g.max * 100);
+    box.innerHTML = `${leitGroups(r).map(g => { const n = g.list.length, pct = Math.min(100, n / g.max * 100);
         const others = nm => { const o = [], low = nm.toLowerCase();
           if(r.rot.some(y => y.name.toLowerCase() === low)) o.push("Gefolge Rot"); if(r.weiss.some(y => y.name.toLowerCase() === low)) o.push("Gefolge Weiß");
           (r.groups || []).forEach(h => { if(h.id !== g.id && h.list.some(y => y.name.toLowerCase() === low)) o.push(h.label); }); return o; };
@@ -1886,6 +1890,9 @@ async function loadUmfrageLeitung(){
         <div class="lu-bar" style="color:var(--accent)"><i style="width:${pct}%"></i></div>
         <span class="lu-hint">${n >= g.max ? "voll" : `noch ${g.max - n} gesucht`}</span>
         ${n ? `<ol>${g.list.map(x => { const o = others(x.name); return `<li>${esc(x.name)}${o.length ? ` <span class="lu-hint">(auch ${esc(o.join(", "))})</span>` : ""}${x.am ? ` <span class="lu-hint">${esc(x.am)}</span>` : ""}</li>`; }).join("")}</ol>` : '<span class="lu-hint">Noch niemand eingetragen.</span>'}</div></div>`; }).join("")}
+      <div class="leit-umf" style="margin-top:10px"><h3>Umfrage: Gefolge Rote oder Weiße Königin${!r.open || umfVorbei() ? " · beendet" : ` · läuft bis ${WD[parse(UMF_BIS).getDay()]} ${dm(UMF_BIS)} abends`}</h3>
+      <div class="lu-cols">${col("rot", r.rot)}${col("weiss", r.weiss)}</div>
+      <span class="lu-hint">${r.rot.length + r.weiss.length} ${r.rot.length + r.weiss.length === 1 ? "Stimme" : "Stimmen"}. Alles steht auch im Blatt „Umfrage“ der Tabelle; dort lässt sich die Umfrage unter „Einstellungen“ beenden.</span></div>
       <p class="lu-hint" style="margin:8px 0 0">Jede Person darf in höchstens ${r.maxGruppen || 2} Gruppen sein (das Gefolge zählt als eine). Ändern lässt sich das im Blatt „Einstellungen“.</p>`;
   }catch(e){ box.innerHTML = ""; }
 }
