@@ -85,6 +85,7 @@ const WORLDS = [{"key": "heimat", "name": "Unsere Welt · Der Turm des Oberzaube
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ORT = "Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning"; // gilt, solange in der Tabelle unter „Ort“ nichts steht
+const BEGINN = "19:00 Uhr"; // gilt, solange in der Tabelle unter „Beginn“ nichts steht
 const q = new URLSearchParams(location.search), CODE = (q.get("c") || "").toUpperCase(), TOKEN = q.get("t") || "";
 const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 
@@ -99,7 +100,7 @@ function qrSvg(text){
 function render(b, fromCache){
   const w = worldFor(b.code), [wd, datum] = String(b.label).split(", ");
   const personen = b.plaetze + " " + (b.plaetze === 1 ? "Person" : "Personen");
-  const zeit = [b.beginn ? "Beginn " + b.beginn : "", b.einlass ? "Einlass " + b.einlass : ""].filter(Boolean).join(" · ") || "Uhrzeit folgt";
+  const zeit = ["Beginn " + (b.beginn || BEGINN), b.einlass ? "Einlass " + b.einlass : ""].filter(Boolean).join(" · ");
   const storniert = b.status !== "aktiv", drin = !storniert && b.da >= b.plaetze && b.plaetze > 0;
   const lab = t => `<div class="lab" style="color:${w.accent}">${t}</div>`;
   $("box").innerHTML = `<article class="ticket" style="background:${w.bg}" aria-label="Eintrittskarte ${esc(b.code)}">
@@ -149,12 +150,12 @@ async function load(){
 /* Kalendereintrag (.ics) */
 $("cal").onclick = () => {
   const b = window.__ticket; if(!b) return;
-  const d = b.abend.replace(/-/g, ""), m = String(b.beginn || "").match(/(\d{1,2})[:.](\d{2})/);
+  const d = b.abend.replace(/-/g, ""), m = String(b.beginn || BEGINN).match(/(\d{1,2})[:.](\d{2})/);
   const pad = n => String(n).padStart(2, "0"), now = new Date();
   const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
   const t = s => String(s).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
   let when;
-  if(m){ const h = +m[1], mi = +m[2], end = new Date(2000, 0, 1, h + 2, mi);
+  if(m){ const h = +m[1], mi = +m[2], end = new Date(2000, 0, 1, h + 3, mi + 30);
     when = [`DTSTART;TZID=Europe/Berlin:${d}T${pad(h)}${pad(mi)}00`, `DTEND;TZID=Europe/Berlin:${d}T${pad(end.getHours())}${pad(end.getMinutes())}00`]; }
   else { const n = new Date(+b.abend.slice(0,4), +b.abend.slice(5,7)-1, +b.abend.slice(8,10)+1);
     when = [`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}`]; }

@@ -559,7 +559,7 @@ footer a{color:var(--muted)}
       <div>
         <div class="kicker">Aufführungen</div>
         <div class="dates">Mi 17. &amp; Do 18. März 2027</div>
-        <div class="sub">Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning. Uhrzeit folgt im Aushang. Eintritt frei · <a href="../reservierung/" style="color:inherit;font-weight:700">Plätze reservieren</a></div>
+        <div class="sub">Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning. 19:00 bis 22:30 Uhr. Eintritt frei · <a href="../reservierung/" style="color:inherit;font-weight:700">Plätze reservieren</a></div>
       </div>
     </div>
   </header>
@@ -681,7 +681,7 @@ footer a{color:var(--muted)}
           <li><span class="mono">Mi 17.03.2027</span> Aufführung 1</li>
           <li><span class="mono">Do 18.03.2027</span> Aufführung 2</li>
         </ul>
-        <p class="note"><b>Ort:</b> Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning. Die Uhrzeit folgt im Aushang. Der Eintritt ist frei. Familie und Freunde können über die <a href="../reservierung/">Reservierungsseite</a> Plätze reservieren – den Link gerne weitergeben.</p>
+        <p class="note"><b>Ort:</b> Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning. <b>Zeit:</b> 19:00 bis 22:30 Uhr. Der Eintritt ist frei. Familie und Freunde können über die <a href="../reservierung/">Reservierungsseite</a> Plätze reservieren – den Link gerne weitergeben.</p>
       </div>
       <div class="info-card">
         <h3>Probenzeiten</h3>
@@ -771,7 +771,7 @@ const STAND = "2026-12-23";
 // art: "ausfall" | "verschoben" | "info" | "neu"; datum: betroffener Termin (ISO) oder "" für allgemeine Hinweise
 const AUF_ORT = "Rudolf-Steiner-Schule Ismaning"; // Ort beider Aufführungen
 const AUSHANG = [
-  { art:"neu", datum:"", bis:"2027-01-24", titel:"Der Aufführungsort steht fest", text:"Wir spielen am 17. und 18. März 2027 in der Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning. Die Uhrzeit folgt.", ausgehaengt:"2026-12-23" },
+  { art:"neu", datum:"", bis:"2027-01-24", titel:"Ort und Zeit der Aufführungen stehen fest", text:"Wir spielen am 17. und 18. März 2027, jeweils von 19:00 bis 22:30 Uhr, in der Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning. Wann ihr vorher da sein müsst, folgt.", ausgehaengt:"2026-12-23" },
   { art:"neu", datum:"", bis:"2027-01-10", titel:"Gesucht: 5 bis 7 Leute für den Tanz zu „Sweet Dreams“", text:"Für eine kleine Choreo suchen wir Seitendarstellerinnen und Seitendarsteller. Trag dich unten auf der Tafel ein, bis Sonntag, 10.01., 23:59 Uhr.", ausgehaengt:"2026-12-22" },
   { archiv:true, art:"info", datum:"", bis:"2026-12-13", titel:"Umfragen nochmal offen bis Sonntag, 13.12., 23:59 Uhr", text:"Für das Gefolge der Königinnen, die Ballgesellschaft und die 80er-Highschool suchen wir noch Leute! Trag dich unten auf den Tafeln ein. Wer schon eingetragen ist, bleibt dabei. Jede und jeder macht höchstens bei zwei Gruppen mit.", ausgehaengt:"2026-12-10" },
   { archiv:true, art:"gang", datum:"2026-12-04", titel:"Nochmal Tanzprobe für die Gang: Beat It", text:"Diesen Freitag, 04.12., um 13:55 Uhr gibt es wieder eine Tanzprobe für alle Gangmitglieder – diesmal zu „Beat It“. Bequeme Kleidung und Schuhe, in denen ihr gut tanzen könnt 🤙", ausgehaengt:"2026-12-01" },
@@ -825,8 +825,8 @@ const PLAN = [
  {d:"2027-01-15",einzel:[{frei:true}],typ:"fr",sz:"Szene 5b: Wie alles begann",songs:"From Now On",roles:[...G,"phillip","frank","oberzauberer"],note:"Das Finale (Szene 6) steht jetzt im Textbuch. Der Probentermin dafür kommt in den Aushang."},
  {d:"2027-01-17",bis:"2027-01-20",typ:"fa",sz:"Probenfahrt nach Agatharied",text:"3a.3b-1.2f.4c.5a",songs:"",roles:[],note:"Alle Beteiligten fahren mit. Wer im Stück mitspielt, fährt schon am Sonntag, 17.01. Wer nur im Chor ist, kommt am Montag, 18.01., nach. Zurück am Mittwoch, 20.01. Ausführlich geprobt werden dort unter anderem die Szenen, die sonst dienstags dran gewesen wären: 3a, 3b (erster Teil), 2f, 4c und 5a."},
  {d:"2027-02-20",typ:"pt",zeit:["09:00","17:00"],sz:"Probensamstag",songs:"",roles:[],note:"Den ganzen Tag Probe mit allen Beteiligten des Musicals."},
- {d:"2027-03-17",typ:"auf",ort:AUF_ORT,sz:"Aufführung 1",songs:"",roles:[],note:"Dorfstraße 77, 85737 Ismaning. Uhrzeit folgt."},
- {d:"2027-03-18",typ:"auf",ort:AUF_ORT,sz:"Aufführung 2",songs:"",roles:[],note:"Dorfstraße 77, 85737 Ismaning. Uhrzeit folgt."}
+ {d:"2027-03-17",typ:"auf",zeit:["19:00","22:30"],ort:AUF_ORT,sz:"Aufführung 1",songs:"",roles:[],note:"Dorfstraße 77, 85737 Ismaning."},
+ {d:"2027-03-18",typ:"auf",zeit:["19:00","22:30"],ort:AUF_ORT,sz:"Aufführung 2",songs:"",roles:[],note:"Dorfstraße 77, 85737 Ismaning."}
 ];
 
 /* ===== Welten für die Weltenkarte =====
@@ -857,7 +857,7 @@ const WORLDS = [
     text:"Neonlicht, Pausengong und Chemieunterricht: Die Freunde landen in der Vergangenheit und treffen den jungen Frank und seinen Bruder.",
     figuren:["frankjr","ozjr","lehrerin","schueler","frank","oberzauberer"], songs:["Show Me the Meaning of Being Lonely","From Now On"] },
   { k:"premiere", name:"Premiere", sub:"Mi 17. & Do 18. März 2027", color:"var(--w-wueste)", x:100, y:330,
-    text:"Das Ziel der Reise: Alle Welten kommen zusammen auf die Bühne der Rudolf-Steiner-Schule Ismaning (Dorfstraße 77). Die Uhrzeit folgt im Aushang.",
+    text:"Das Ziel der Reise: Alle Welten kommen zusammen auf die Bühne der Rudolf-Steiner-Schule Ismaning (Dorfstraße 77), jeweils von 19:00 bis 22:30 Uhr.",
     figuren:[], songs:[] }
 ];
 const SECRET_WORLD = { k:"geheim", name:"Die Hinterbühne", sub:"Geheime Welt", color:"var(--w-wueste)", x:318, y:250,
@@ -870,7 +870,7 @@ const MONTHS = ["Januar","Februar","März","April","Mai","Juni","Juli","August",
 const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
 const dm = s => { const x = parse(s); return String(x.getDate()).padStart(2,"0")+"."+String(x.getMonth()+1).padStart(2,"0")+"."; };
 const slotOf = e => e.zeit || ({3:["14:40","15:25"], 5:["13:30","15:00"]}[parse(e.d).getDay()] || ["13:55","15:25"]);
-const timeOf = e => e.typ==="auf" ? "Uhrzeit folgt" : e.offen ? "ab " + slotOf(e)[0] + " Uhr" : e.typ==="fa" ? `${WD[parse(e.d).getDay()]} ${dm(e.d)} – ${WD[parse(e.bis).getDay()]} ${dm(e.bis)}` : slotOf(e).join("–");
+const timeOf = e => e.offen ? "ab " + slotOf(e)[0] + " Uhr" : e.typ==="fa" ? `${WD[parse(e.d).getDay()]} ${dm(e.d)} – ${WD[parse(e.bis).getDay()]} ${dm(e.bis)}` : slotOf(e).join("–");
 /* Termine für alle Beteiligten: Gesamtproben (Mi), Probenfahrt, Probensamstag */
 const FOR_ALL = ["mi","pt","fa"];
 const forAll = e => FOR_ALL.includes(e.typ);
@@ -1125,7 +1125,7 @@ function icsFor(sel){
       ...changesFor(e.d).map(a => "Aushang: " + a.titel + (a.text ? " – " + a.text : "")),
       "Aktueller Stand und Änderungen: " + url].filter(Boolean).join("\n");
     L.push("BEGIN:VEVENT", `UID:mw-${e.d}-${e.typ}@jonahweh.github.io`, `DTSTAMP:${stamp}`);
-    if(e.typ==="auf" || e.typ==="fa") L.push(`DTSTART;VALUE=DATE:${e.d.replace(/-/g,"")}`, `DTEND;VALUE=DATE:${nextDay(e.bis || e.d)}`);
+    if(e.typ==="fa") L.push(`DTSTART;VALUE=DATE:${e.d.replace(/-/g,"")}`, `DTEND;VALUE=DATE:${nextDay(e.bis || e.d)}`);
     else if(onlyEz && ezMine.every(x => x.zeit)){ const a = ezMine[0].zeit, [h,m] = a.split(":").map(Number), b = String(h + (m + 45 >= 60 ? 1 : 0)).padStart(2,"0") + ":" + String((m + 45) % 60).padStart(2,"0"); L.push(`DTSTART;TZID=Europe/Berlin:${local(e.d,a)}`, `DTEND;TZID=Europe/Berlin:${local(e.d,b)}`); }
     else { const [a,b] = slotOf(e); L.push(`DTSTART;TZID=Europe/Berlin:${local(e.d,a)}`, `DTEND;TZID=Europe/Berlin:${local(e.d,b)}`); }
     if(e.ort) L.push(fold(`LOCATION:${escI(e.ort + (e.typ==="auf" ? ", Dorfstraße 77, 85737 Ismaning" : ", Gymnasium Ismaning"))}`));

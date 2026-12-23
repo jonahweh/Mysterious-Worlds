@@ -204,14 +204,14 @@ footer a,a{color:var(--accent)}
   <section class="sec" aria-labelledby="h-abende">
     <div class="sec-head">
       <h2 id="h-abende">Die Abende</h2>
-      <p class="muted" id="infoline">Uhrzeit folgt · Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning</p>
+      <p class="muted" id="infoline">Beginn 19:00 Uhr · Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning</p>
     </div>
     <div class="nights" id="nights" role="radiogroup" aria-labelledby="h-abende"></div>
   </section>
 
   <section class="sec" id="closed" hidden>
     <div class="notice"><b>Reservierung startet bald</b>
-      <span>Gespielt wird in der Rudolf-Steiner-Schule Ismaning, Dorfstraße 77. Sobald die Uhrzeit feststeht, kannst du hier kostenlos Plätze reservieren. Schau einfach bald wieder vorbei.</span></div>
+      <span>Gespielt wird in der Rudolf-Steiner-Schule Ismaning, Dorfstraße 77. Beginn ist um 19:00 Uhr. Bald kannst du hier kostenlos Plätze reservieren. Schau einfach bald wieder vorbei.</span></div>
   </section>
 
   <section class="sec" id="form-sec" hidden aria-labelledby="h-form">
@@ -288,6 +288,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const WD = {"2027-03-17":["Mittwoch","17. März"], "2027-03-18":["Donnerstag","18. März"]};
 const ORT = "Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning"; // gilt, solange in der Tabelle unter „Ort“ nichts steht
+const BEGINN = "19:00 Uhr"; // gilt, solange in der Tabelle unter „Beginn“ nichts steht
 let state = { open:false, max:6, warteliste:false, nights:NIGHTS_FALLBACK.map(n => ({...n, free:null, total:null})), beginn:"", einlass:"", ort:"" };
 let chosen = null, count = 2;
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -301,7 +302,7 @@ async function api(method, body){
 
 function infoLine(){
   const parts = [];
-  parts.push(state.beginn ? "Beginn " + state.beginn : "Uhrzeit folgt");
+  parts.push("Beginn " + (state.beginn || BEGINN));
   if(state.einlass) parts.push("Einlass " + state.einlass);
   parts.push(state.ort || ORT);
   return parts.join(" · ");
@@ -430,7 +431,7 @@ function finish(html){
   $("again").addEventListener("click", () => { $("done").hidden = true; $("form").reset(); count = 2; chosen = null; showErr(""); load(); });
 }
 function showDone(r, name, email){
-  const when = esc(r.label) + (r.beginn ? ", " + esc(r.beginn) : "");
+  const when = esc(r.label) + ", " + esc(r.beginn || BEGINN);
   finish(`<h2>Du bist dabei!</h2>
     <div class="ticket">
       <span class="k">Dein Reservierungscode</span>
