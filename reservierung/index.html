@@ -204,14 +204,14 @@ footer a,a{color:var(--accent)}
   <section class="sec" aria-labelledby="h-abende">
     <div class="sec-head">
       <h2 id="h-abende">Die Abende</h2>
-      <p class="muted" id="infoline">Uhrzeit und Ort folgen.</p>
+      <p class="muted" id="infoline">Uhrzeit folgt · Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning</p>
     </div>
     <div class="nights" id="nights" role="radiogroup" aria-labelledby="h-abende"></div>
   </section>
 
   <section class="sec" id="closed" hidden>
     <div class="notice"><b>Reservierung startet bald</b>
-      <span>Sobald Uhrzeit und Ort feststehen, kannst du hier kostenlos Plätze reservieren. Schau einfach bald wieder vorbei.</span></div>
+      <span>Gespielt wird in der Rudolf-Steiner-Schule Ismaning, Dorfstraße 77. Sobald die Uhrzeit feststeht, kannst du hier kostenlos Plätze reservieren. Schau einfach bald wieder vorbei.</span></div>
   </section>
 
   <section class="sec" id="form-sec" hidden aria-labelledby="h-form">
@@ -287,6 +287,7 @@ const NIGHTS_FALLBACK = [
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const WD = {"2027-03-17":["Mittwoch","17. März"], "2027-03-18":["Donnerstag","18. März"]};
+const ORT = "Rudolf-Steiner-Schule Ismaning, Dorfstraße 77, 85737 Ismaning"; // gilt, solange in der Tabelle unter „Ort“ nichts steht
 let state = { open:false, max:6, warteliste:false, nights:NIGHTS_FALLBACK.map(n => ({...n, free:null, total:null})), beginn:"", einlass:"", ort:"" };
 let chosen = null, count = 2;
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -302,7 +303,7 @@ function infoLine(){
   const parts = [];
   parts.push(state.beginn ? "Beginn " + state.beginn : "Uhrzeit folgt");
   if(state.einlass) parts.push("Einlass " + state.einlass);
-  parts.push(state.ort ? state.ort : "Ort folgt");
+  parts.push(state.ort || ORT);
   return parts.join(" · ");
 }
 const nightById = id => state.nights.find(n => n.id === id);
@@ -434,7 +435,7 @@ function showDone(r, name, email){
     <div class="ticket">
       <span class="k">Dein Reservierungscode</span>
       <span class="code">${esc(r.code)}</span>
-      <dl><dt>Name</dt><dd>${esc(name)}</dd><dt>Abend</dt><dd>${when}</dd>${r.einlass?`<dt>Einlass</dt><dd>${esc(r.einlass)}</dd>`:""}<dt>Ort</dt><dd>${esc(r.ort || "folgt")}</dd><dt>Plätze</dt><dd>${r.plaetze}</dd></dl>
+      <dl><dt>Name</dt><dd>${esc(name)}</dd><dt>Abend</dt><dd>${when}</dd>${r.einlass?`<dt>Einlass</dt><dd>${esc(r.einlass)}</dd>`:""}<dt>Ort</dt><dd>${esc(r.ort || ORT)}</dd><dt>Plätze</dt><dd>${r.plaetze}</dd></dl>
     </div>
     ${r.karte ? `<a class="btn" href="${esc(r.karte)}" style="text-decoration:none;display:block;text-align:center;margin:4px 0 2px">Eintrittskarte öffnen</a>` : ""}
     <div class="notice"><b>Wichtig</b><span>Freie Platzwahl: Wer zuerst kommt, sucht zuerst aus. Reservierte Plätze werden bis ${Number(r.freihalten) || 15} Minuten vor Beginn freigehalten, danach gehen nicht abgeholte Plätze an die Warteliste und die Abendkasse.</span></div>
