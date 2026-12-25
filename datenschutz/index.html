@@ -28,6 +28,8 @@ a{color:var(--accent)}
 address{font-style:normal}
 .muted{color:var(--muted);font-size:14px}
 footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+
+:focus-visible{outline:3px solid #5b2bb5;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -50,10 +52,11 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 
 <section><h2>2. Aufruf der Website</h2>
 <p>Die Seiten liegen bei <b>GitHub Pages</b> (GitHub, Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie Browser-Informationen, um die Seite auszuliefern und vor Angriffen zu schützen. Dabei können Daten in die USA übermittelt werden. Einzelheiten stehen in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>. Wir selbst sehen diese Daten nicht.</p>
-<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. e DSGVO (Information über eine Schulveranstaltung).</p></section>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. e DSGVO (Information über eine Schulveranstaltung). Für Übermittlungen in die USA stützt sich GitHub auf den Angemessenheitsbeschluss der EU-Kommission zum EU-U.S. Data Privacy Framework (Art. 45 DSGVO) bzw. auf Standardvertragsklauseln (Art. 46 DSGVO).</p></section>
 
 <section><h2>3. Speicher in deinem Browser</h2>
-<p>Damit die Seiten bequem funktionieren, merkt sich dein Browser einige Angaben auf deinem eigenen Gerät (lokaler Speicher), zum Beispiel die gewählte Rolle im Probenplan, deinen Namen für Probenabsagen und Umfragen, deine eigene Umfrage-Stimme (damit du sie ändern kannst), das Team-Passwort für den Szenentext, die zuletzt geladene Eintrittskarte (damit sie auch ohne Internet funktioniert) und auf den Seiten für das Team die eingegebene PIN. Diese Angaben verlassen dein Gerät nicht von selbst. Du kannst sie jederzeit löschen, indem du die Website-Daten in deinem Browser löschst.</p></section>
+<p>Damit die Seiten bequem funktionieren, merkt sich dein Browser einige Angaben auf deinem eigenen Gerät (lokaler Speicher), zum Beispiel die gewählte Rolle im Probenplan, deinen Namen für Probenabsagen und Umfragen, deine eigene Umfrage-Stimme (damit du sie ändern kannst), das Team-Passwort für den Szenentext, die zuletzt geladene Eintrittskarte (damit sie auch ohne Internet funktioniert) und auf den Seiten für das Team die eingegebene PIN. Diese Angaben verlassen dein Gerät nicht von selbst. Du kannst sie jederzeit löschen, indem du die Website-Daten in deinem Browser löschst.</p>
+<p><b>Rechtsgrundlage:</b> Es handelt sich nur um Speicherungen, die für die von dir genutzten Funktionen unbedingt erforderlich sind (§ 25 Abs. 2 Nr. 2 TDDDG). Deshalb braucht die Website kein Cookie-Banner. Es werden keine Cookies gesetzt und nichts zu Analyse- oder Werbezwecken gespeichert.</p></section>
 
 <section><h2>4. Reservierung, Eintrittskarte und Warteliste</h2>
 <p><b>Welche Daten:</b> Name, E-Mail-Adresse, Anzahl der Plätze, gewählter Abend und – falls angegeben – ein Hinweis (z. B. Rollstuhlplatz). Dazu ein Reservierungscode, der Zeitpunkt der Reservierung und am Aufführungsabend, wie viele Personen eingelassen wurden.</p>
@@ -61,7 +64,8 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 <p><b>Wo:</b> Die Reservierungen werden in einer Google-Tabelle gespeichert und über Google Apps Script verarbeitet; die Bestätigungsmails werden über Google verschickt. Google (Google Ireland Limited bzw. Google LLC, USA) handelt dabei als technischer Dienstleister. Eine Übermittlung in die USA kann nicht ausgeschlossen werden.</p>
 <p><b>Wer sieht die Daten:</b> das Organisationsteam des Musicals und am Aufführungsabend das Einlass-Team (nur Name, Code, Personenzahl und Hinweis, geschützt durch eine PIN).</p>
 <p><b>Eintrittskarte:</b> Der QR-Code enthält nur den Reservierungscode, keine Namen oder E-Mail-Adressen.</p>
-<p><b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. b DSGVO (Durchführung deiner Reservierung) sowie Art. 6 Abs. 1 lit. e DSGVO (Organisation der Schulveranstaltung).</p>
+<p><b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. b DSGVO (Durchführung deiner Reservierung) sowie Art. 6 Abs. 1 lit. e DSGVO (Organisation der Schulveranstaltung). Für Übermittlungen in die USA stützt sich Google auf das EU-U.S. Data Privacy Framework (Art. 45 DSGVO) bzw. auf Standardvertragsklauseln (Art. 46 DSGVO).</p>
+<p><b>Pflichtangaben:</b> Name und E-Mail-Adresse brauchen wir, um dir die Eintrittskarte zu schicken. Ohne sie ist keine Reservierung möglich. Der Hinweis ist freiwillig.</p>
 <p><b>Löschung:</b> spätestens vier Wochen nach der letzten Aufführung (bis 15.04.2027). Stornierst du vorher, bleibt der Eintrag bis dahin als „storniert“ markiert, damit Rückfragen geklärt werden können.</p></section>
 
 <section><h2>5. Probenabsagen im Probenplan</h2>
@@ -71,13 +75,14 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 <p>Im Aushang des Probenplans gibt es Umfragen für Mitwirkende, zum Beispiel ob man im Gefolge der Roten oder der Weißen Königin oder bei der Gang mitmachen möchte. Gespeichert werden dein Name, deine Wahl und der Zeitpunkt. Öffentlich sieht man nur, ob noch Plätze frei sind; wer wofür gestimmt hat, sieht nur die Leitung des Musicals (geschützt durch eine PIN). Die fertige Einteilung wird im Aushang des Probenplans nur mit Vornamen und Anfangsbuchstaben des Nachnamens veröffentlicht und ist verschlüsselt, also nur mit dem Team-Passwort für Mitwirkende lesbar. Die Teilnahme ist freiwillig, deine Stimme kannst du auf demselben Gerät jederzeit ändern oder zurückziehen. Speicherung wie unter 4. in einer Google-Tabelle; Löschung nach der letzten Aufführung, spätestens bis 15.04.2027. Rechtsgrundlage ist Art. 6 Abs. 1 lit. e DSGVO (Organisation der Proben und Rollenverteilung).</p></section>
 
 <section><h2>7. Fotos und Videos bei den Aufführungen</h2>
-<p>Bei den Aufführungen fertigt die Schule offizielle Foto- und Videoaufnahmen an. Dabei kann auch das Publikum zu sehen sein. Private Foto- und Videoaufnahmen sind während der Aufführung nicht erlaubt. Für die Aufnahmen und ihre Verwendung gelten die Regeln und Einwilligungen der Schule.</p></section>
+<p>Bei den Aufführungen fertigt das Gymnasium Ismaning offizielle Foto- und Videoaufnahmen an. Dabei kann auch das Publikum zu sehen sein. Private Foto- und Videoaufnahmen sind während der Aufführung nicht erlaubt. Für die Aufnahmen und ihre Verwendung gelten die Regeln und Einwilligungen der Schule.</p></section>
 
 <section><h2>8. Deine Rechte</h2>
 <p>Du hast das Recht auf Auskunft über deine gespeicherten Daten, auf Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Widerspruch (Art. 15–21 DSGVO). Eine Reservierung kannst du jederzeit selbst über den Link in deiner Bestätigungsmail stornieren. Für alles andere schreib an <a data-mail="outlook.com|jonah.weh" href="#">jonah.weh [at] outlook.com</a>.</p>
+<p>Eine automatisierte Entscheidungsfindung oder ein Profiling findet nicht statt.</p>
 <p>Außerdem kannst du dich bei der Aufsichtsbehörde beschweren: Der Bayerische Landesbeauftragte für den Datenschutz, Postfach 22 12 19, 80502 München, <a href="https://www.datenschutz-bayern.de" rel="noopener">www.datenschutz-bayern.de</a>.</p></section>
 </main>
-<footer><a href="../reservierung/">Reservierung</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a><span>Stand 24.11.2026</span></footer>
+<footer><a href="../reservierung/">Reservierung</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a><span>Stand 26.12.2026</span></footer>
 <script>
 // E-Mail-Adresse erst im Browser zusammensetzen (erschwert das Auslesen durch Spam-Programme)
 document.querySelectorAll("[data-mail]").forEach(function(a){var m=a.dataset.mail.split("|").reverse().join("@");a.href="mailto:"+m;a.textContent=m;});

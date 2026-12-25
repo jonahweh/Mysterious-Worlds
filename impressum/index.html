@@ -28,6 +28,8 @@ a{color:var(--accent)}
 address{font-style:normal}
 .muted{color:var(--muted);font-size:14px}
 footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+
+:focus-visible{outline:3px solid #5b2bb5;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -35,6 +37,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 <main class="wrap">
 
 <section><h2>Anbieter</h2>
+<p class="muted" style="margin:0 0 6px">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
 <p>Diese Website gehört zum Schulmusical „Mysterious Worlds“, einer Veranstaltung des Gymnasiums Ismaning.</p>
 <address><b>Gymnasium Ismaning</b><br>Seidl-Kreuz-Weg 11<br>85737 Ismaning<br>Telefon 089 15 88 660<br>E-Mail <a href="mailto:sekretariat@isgy.de">sekretariat@isgy.de</a></address>
 <p style="margin-top:10px">Vertreten durch den Schulleiter Markus Martini.</p></section>
@@ -53,13 +56,14 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 <p>Diese Website enthält Links zu externen Seiten. Für deren Inhalte sind ausschließlich die jeweiligen Betreiber verantwortlich. Sollten uns Rechtsverletzungen bekannt werden, entfernen wir solche Links umgehend.</p></section>
 
 <section><h2>Urheberrecht</h2>
-<p>Texte, Gestaltung und Grafiken dieser Website wurden für das Musical erstellt und dürfen nicht ohne Zustimmung weiterverwendet werden. Die Rechte an den im Musical verwendeten Liedern liegen bei den jeweiligen Urhebern und Verlagen.</p>
+<p>Texte, Gestaltung und Grafiken dieser Website wurden für das Musical erstellt und dürfen nicht ohne Zustimmung weiterverwendet werden. Die Rechte an den im Musical verwendeten Liedern liegen bei den jeweiligen Urhebern und Verlagen. Auf dieser Website werden nur Liedtitel genannt, keine Liedtexte, Noten oder Aufnahmen.</p>
+<p>Die Illustrationen der Welten, das Vorschaubild und die Symbole wurden eigens für das Musical gestaltet. Es werden keine Fotos oder Bilder Dritter verwendet.</p>
 <p class="muted">Verwendete freie Software und Schriften: Figtree, Big Shoulders Display, IBM Plex Mono, Henny Penny, Pinyon Script, UnifrakturMaguntia, Creepster, Monoton (SIL Open Font License); QR-Code-Erzeugung „qrcode-generator“ (MIT-Lizenz); QR-Erkennung „jsQR“ (Apache-Lizenz 2.0). Die Lizenztexte liegen im Quellcode der Website.</p></section>
 
 <section><h2>Hosting</h2>
 <p>Die Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Näheres in der <a href="../datenschutz/">Datenschutzerklärung</a>.</p></section>
 </main>
-<footer><a href="../reservierung/">Reservierung</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a><span>Stand 14.10.2026</span></footer>
+<footer><a href="../reservierung/">Reservierung</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a><span>Stand 26.12.2026</span></footer>
 <script>
 // E-Mail-Adresse erst im Browser zusammensetzen (erschwert das Auslesen durch Spam-Programme)
 document.querySelectorAll("[data-mail]").forEach(function(a){var m=a.dataset.mail.split("|").reverse().join("@");a.href="mailto:"+m;a.textContent=m;});

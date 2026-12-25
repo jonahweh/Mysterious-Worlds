@@ -207,6 +207,7 @@ nav.menu{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:v
 .einzel .roles{margin:0}
 .einzel.ez-gang{background:#15151a;border-left-color:#ff2e88;color:#f2f2f2}
 .einzel.ez-gang .ez-k{color:#39ff88}
+.einzel.ez-gang .chip{color:#f2f2f2;border-color:#6a6a78}.einzel.ez-gang .chip.me{background:#ff2e88;border-color:#ff2e88;color:#fff}
 .entry.t-auf .date{background:var(--accent);color:var(--bg)}
 .entry.t-auf .date .wd{color:var(--bg);opacity:.85}
 .shows{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--accent);color:var(--bg);border-radius:6px;padding:18px 20px;margin-top:10px}
@@ -216,7 +217,8 @@ nav.menu{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:v
 .shows .dates{font-family:var(--display);font-weight:800;font-size:clamp(26px,5vw,36px);line-height:1;text-transform:uppercase;letter-spacing:.02em}
 .shows .sub{font-size:14px;opacity:.9}
 @media (max-width:520px){.shows{grid-template-columns:1fr}.shows .count{text-align:left}}
-.entry.past{opacity:.55}
+.entry.past{background:var(--bg);border-style:dashed}
+.entry.past .scenes,.entry.past .songs{color:var(--muted)}
 .entry.is-next{border:2px solid var(--accent)}
 .date{border-radius:4px;text-align:center;padding:8px 4px;align-self:start;display:grid;gap:2px}
 .date .wd{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -538,7 +540,7 @@ footer a{color:var(--muted)}
   .notice{background:#fff;border:1px solid #000}
   .shows{background:#fff;color:#000;border:2px solid #000;grid-template-columns:1fr}
   .entry{break-inside:avoid;padding:8px}
-  .entry.past{opacity:1}
+  .entry.past{background:#fff}
   .month h3{color:#000}
   details.month > summary h3::before{content:""}
   .chip{border-color:#999;color:#000}
@@ -548,7 +550,7 @@ footer a{color:var(--muted)}
 </head>
 <body>
 
-<div class="wrap">
+<main class="wrap">
   <header class="top">
     <div class="eyebrow">Musical · Probenplan Herbst/Winter 2026/27</div>
     <h1 aria-label="Mysterious Worlds">Mysterious <span class="world" id="world" aria-hidden="true">Worlds</span></h1>
@@ -737,7 +739,7 @@ footer a{color:var(--muted)}
   </section>
 
   <footer>Mysterious Worlds · Probenplan · Eine Veranstaltung des Gymnasiums Ismaning. Aus Datenschutzgründen stehen hier nur Rollennamen, keine Namen von Mitwirkenden.<br>Fragen zur Website: <a data-mail="outlook.com|jonah.weh" href="#">jonah.weh [at] outlook.com</a> · <a href="../downloads/mysterious-worlds-website-anleitung.pdf" target="_blank" rel="noopener">Anleitung (PDF)</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a> · <a href="#leitung">Leitung</a></footer>
-</div>
+</main>
 
 <dialog class="absdlg" id="absdlg" aria-labelledby="abs-h">
   <form id="absform" novalidate>
